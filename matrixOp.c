@@ -3,25 +3,26 @@
 
 float* MatrixMultiplication(float* matrixA, float* matrixB, int rowsA, int colsA, int rowsB, int colsB)
 {
-    if (matrixA == NULL || matrixB == NULL) {
-        return NULL;
-    }
-    if (colsA != rowsB || rowsA <= 0 || colsA <= 0 || rowsB <= 0 || colsB <= 0) {
+    if (matrixA == NULL || matrixB == NULL || colsA != rowsB ||
+        rowsA <= 0 || colsA <= 0 || rowsB <= 0 || colsB <= 0) {
         return NULL;
     }
 
-    float* result = (float*)malloc((size_t)rowsA * (size_t)colsB * sizeof(float));
+    size_t rows = (size_t)rowsA;
+    size_t inner = (size_t)colsA;   /* == rowsB */
+    size_t cols = (size_t)colsB;
+    float* result = (float*)malloc(rows * cols * sizeof(float));
     if (result == NULL) {
         return NULL;
     }
 
-    for (int i = 0; i < rowsA; i++) {
-        for (int j = 0; j < colsB; j++) {
+    for (size_t i = 0; i < rows; i++) {
+        for (size_t j = 0; j < cols; j++) {
             float sum = 0.0f;
-            for (int k = 0; k < colsA; k++) {
-                sum += matrixA[i * colsA + k] * matrixB[k * colsB + j];
+            for (size_t k = 0; k < inner; k++) {
+                sum += matrixA[i * inner + k] * matrixB[k * cols + j];
             }
-            result[i * colsB + j] = sum;
+            result[i * cols + j] = sum;
         }
     }
 
